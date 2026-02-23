@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>California State Website</title>
+
+<style>
+
+/* ========== GLOBAL STYLES ========== */
+
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+}
+
+header {
+background-color: #003366;
+color: white;
+padding: 20px;
+text-align: center;
+}
+
+nav a {
+color: white;
+margin: 15px;
+text-decoration: none;
+font-weight: bold;
+}
+
+nav a:hover {
+color: yellow;
+}
+
+section {
+display: none;
+padding: 20px;
+}
+
+.active {
+display: block;
+}
+
+.float-image {
+float: right;
+width: 250px;
+margin: 15px;
+}
+
+.relative-box {
+position: relative;
+left: 30px;
+background: lightblue;
+padding: 10px;
+margin-top: 20px;
+}
+
+.absolute-box {
+position: absolute;
+top: 200px;
+right: 30px;
+background: lightcoral;
+padding: 10px;
+}
+
+.highlight {
+color: darkblue;
+font-weight: bold;
+}
+
+#special {
+background-color: lightgray;
+padding: 5px;
+}
+
+table {
+border-collapse: collapse;
+width: 100%;
+margin-top: 20px;
+}
+
+table, th, td {
+border: 1px solid black;
+padding: 8px;
+}
+
+footer {
+background: #f2f2f2;
+text-align: center;
+padding: 10px;
+margin-top: 40px;
+}
+
+</style>
+
+<script>
+
+/* ========== PAGE NAVIGATION ========== */
+
+function showPage(pageId) {
+let sections = document.querySelectorAll("section");
+sections.forEach(section => section.classList.remove("active"));
+document.getElementById(pageId).classList.add("active");
+}
+
+/* ========== FORM VALIDATION ========== */
+
+function validateForm(event) {
+let email = document.getElementById("email").value;
+let confirmEmail = document.getElementById("confirmEmail").value;
+
+if (email !== confirmEmail) {
+alert("Email addresses do not match!");
+event.preventDefault();
+}
+}
+
+</script>
+
+</head>
+<body>
+
+<header>
+<h1>California State Website</h1>
+<nav>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('capital')">Sacramento</a>
+<a href="#" onclick="showPage('la')">Los Angeles</a>
+<a href="#" onclick="showPage('sd')">San Diego</a>
+<a href="#" onclick="showPage('contact')">Contact</a>
+</nav>
+</header>
+
+<!-- ================= HOME PAGE ================= -->
+
+<section id="home" class="active">
+
+<h2>Welcome to California</h2>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/GoldenGateBridge-001.jpg"
+alt="Golden Gate Bridge in California" class="float-image">
+
+<p class="highlight">
+California is the most populous state in the United States.
+</p>
+
+<p>
+Visit the official website:
+<a href="https://www.ca.gov" target="_blank">
+California Government
+</a>
+</p>
+
+<h3>Top Attractions</h3>
+<ol>
+<li>Yosemite National Park</li>
+<li>Golden Gate Bridge</li>
+<li>Hollywood</li>
+</ol>
+
+<h3>Main Industries</h3>
+<ul>
+<li>Technology</li>
+<li>Agriculture</li>
+<li>Entertainment</li>
+</ul>
+
+<div class="relative-box">
+This box demonstrates relative positioning.
+</div>
+
+<div class="absolute-box">
+This box demonstrates absolute positioning.
+</div>
+
+</section>
+
+<!-- ================= CAPITAL PAGE ================= -->
+
+<section id="capital">
+
+<h2>Sacramento (Capital City)</h2>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Sacramento_skyline.jpg"
+alt="Sacramento skyline" class="float-image">
+
+<p>
+Population: 525,000+ <br>
+Incorporated: 1850 <br>
+Region: Northern California (Central Valley) <br>
+Classification: Urban <br>
+Median Income: Slightly below state average
+</p>
+
+<table>
+<tr>
+<th>Category</th>
+<th>Sacramento</th>
+<th>California Average</th>
+</tr>
+<tr>
+<td>Population</td>
+<td>525,000+</td>
+<td>39 million+</td>
+</tr>
+<tr>
+<td>Year Incorporated</td>
+<td>1850</td>
+<td>1850 (Statehood)</td>
+</tr>
+<tr>
+<td>Median Income</td>
+<td>$75,000</td>
+<td>$84,000</td>
+</tr>
+</table>
+
+</section>
+
+<!-- ================= LOS ANGELES PAGE ================= -->
+
+<section id="la">
+
+<h2>Los Angeles</h2>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/89/LA_Skyline_Mountains2.jpg"
+alt="Los Angeles skyline" class="float-image">
+
+<p id="special">
+Population: 3.8 million+ <br>
+Incorporated: 1850 <br>
+Region: Southern California <br>
+Classification: Urban <br>
+Median Income: Higher than state average
+</p>
+
+</section>
+
+<!-- ================= SAN DIEGO PAGE ================= -->
+
+<section id="sd">
+
+<h2>San Diego</h2>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/San_Diego_skyline_2022.jpg"
+alt="San Diego skyline" class="float-image">
+
+<p>
+Population: 1.4 million+ <br>
+Incorporated: 1850 <br>
+Region: Southern California <br>
+Classification: Urban <br>
+Median Income: Slightly above state average
+</p>
+
+</section>
+
+<!-- ================= CONTACT PAGE ================= -->
+
+<section id="contact">
+
+<h2>Contact Us</h2>
+
+<form onsubmit="validateForm(event)">
+
+<label>First Name:</label><br>
+<input type="text" required><br><br>
+
+<label>Last Name:</label><br>
+<input type="text" required><br><br>
+
+<label>Email:</label><br>
+<input type="email" id="email" required><br><br>
+
+<label>Confirm Email:</label><br>
+<input type="email" id="confirmEmail" required><br><br>
+
+<label>Ask a Question:</label><br>
+<textarea rows="5"></textarea><br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</section>
+
+<footer>
+<p>Population and income data retrieved from U.S. Census Bureau (2023).</p>
+</footer>
+
+</body>
+</html>
